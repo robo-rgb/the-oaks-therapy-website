@@ -2720,3 +2720,40 @@ html[data-theme="dark"] .crisis-directory strong {
     font-size: .51rem;
   }
 }
+
+
+/* Mas Paz linked mentions and Maylin accent correction v2 */
+.brand-sub a,
+.footer-brand span a {
+  color: inherit;
+}
+
+.brand-sub a:hover,
+.footer-brand span a:hover {
+  color: var(--gold-deep);
+}
+
+.inline-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(169, 127, 66, .58);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .16em;
+}
+
+.inline-link:hover {
+  color: var(--gold-deep);
+  text-decoration-color: currentColor;
+}
+
+.hero-origin .inline-link {
+  color: var(--forest);
+  font-weight: 700;
+}
+
+html[data-theme="dark"] .brand-sub a:hover,
+html[data-theme="dark"] .footer-brand span a:hover,
+html[data-theme="dark"] .inline-link,
+html[data-theme="dark"] .hero-origin .inline-link {
+  color: var(--tan);
+}
