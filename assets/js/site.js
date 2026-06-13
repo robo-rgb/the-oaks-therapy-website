@@ -11,10 +11,17 @@
   const savedTheme = localStorage.getItem('oaks-theme');
   root.dataset.theme = savedTheme || 'light';
 
-  let language = localStorage.getItem('oaks-language') || 'en';
-  const applyLanguage = () => {
-    root.lang = language;
-    document.querySelectorAll('[data-en][data-es]').forEach((element) => {
+  const savedLanguage = localStorage.getItem('oaks-language');
+
+  const browserPrefersSpanish = (
+    navigator.languages?.some((lang) => lang.toLowerCase().startsWith('es')) ||
+    navigator.language?.toLowerCase().startsWith('es')
+);
+
+let language = savedLanguage || (browserPrefersSpanish ? 'es' : 'en');
+    const applyLanguage = () => {
+      root.lang = language;
+      document.querySelectorAll('[data-en][data-es]').forEach((element) => {
       element.textContent = element.dataset[language];
     });
     langButton.textContent = language === 'en' ? 'ES' : 'EN';
@@ -45,13 +52,36 @@
     menuButton.setAttribute('aria-expanded', 'false');
   }));
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: .12 });
-  document.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
+  const automaticRevealTargets = [
+    '.section-kicker',
+    '.section-heading',
+    '.section-intro',
+    '.focus-list',
+    '.details-grid',
+    '.practice-highlights',
+    '.hero-card'
+  ].join(', ');
+
+  document.querySelectorAll(automaticRevealTargets).forEach((element) => {
+    if (!element.hasAttribute('data-reveal')) {
+      element.setAttribute('data-reveal', '');
+    }
+  });
+
+  const revealElements = document.querySelectorAll('[data-reveal]');
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .14, rootMargin: '0px 0px -6% 0px' });
+
+    revealElements.forEach((element) => observer.observe(element));
+  } else {
+    revealElements.forEach((element) => element.classList.add('is-visible'));
+  }
 })();
