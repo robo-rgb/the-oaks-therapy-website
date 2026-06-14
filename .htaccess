@@ -1,0 +1,13 @@
+DirectoryIndex index.html
+Options -Indexes
+
+RewriteEngine On
+
+# Force canonical host and HTTPS.
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} !^www\.theoakstherapy\.com$ [NC]
+RewriteRule ^(.*)$ https://www.theoakstherapy.com/$1 [R=301,L]
+
+# Normalize direct index.html requests.
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://www.theoakstherapy.com/ [R=301,L]
