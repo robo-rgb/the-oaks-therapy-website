@@ -2757,3 +2757,111 @@ html[data-theme="dark"] .inline-link,
 html[data-theme="dark"] .hero-origin .inline-link {
   color: var(--tan);
 }
+
+.insurance-note {
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(169, 127, 66, .28);
+}
+
+.insurance-note p {
+  margin: 0 0 .85rem;
+  color: var(--muted);
+  font-size: .96rem;
+  line-height: 1.65;
+}
+
+.insurance-note strong {
+  color: var(--forest);
+}
+
+.insurance-note .grow-therapy-button {
+  width: 100%;
+  justify-content: center;
+}
+
+html[data-theme="dark"] .insurance-note {
+  border-top-color: rgba(216, 183, 127, .26);
+}
+
+html[data-theme="dark"] .insurance-note strong {
+  color: var(--tan);
+}
+
+/* Grow Therapy insurance CTA: intentionally primary-weight while credentialing is pending. */
+.grow-therapy-button {
+  background: var(--forest) !important;
+  color: var(--cream) !important;
+  border-color: var(--forest) !important;
+  box-shadow: 0 18px 36px rgba(41, 69, 47, .16);
+}
+
+.grow-therapy-button:hover,
+.grow-therapy-button:focus-visible {
+  background: var(--deep-forest) !important;
+  border-color: var(--deep-forest) !important;
+  color: var(--cream) !important;
+}
+
+html[data-theme="dark"] .grow-therapy-button {
+  background: var(--tan) !important;
+  color: var(--deep-forest) !important;
+  border-color: var(--tan) !important;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, .22);
+}
+
+html[data-theme="dark"] .grow-therapy-button:hover,
+html[data-theme="dark"] .grow-therapy-button:focus-visible {
+  background: var(--gold) !important;
+  border-color: var(--gold) !important;
+  color: var(--deep-forest) !important;
+}
+
+.hero-payment-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
+  gap: .75rem;
+  width: min(100%, 760px);
+}
+
+.payment-option-card {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+.payment-option-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.payment-option-card strong {
+  display: block;
+  color: var(--forest);
+  font-family: var(--font-body);
+  font-size: .78rem;
+  letter-spacing: .14em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.payment-option-card .button,
+.payment-option-card .btn,
+.payment-option-card a[class*="button"],
+.payment-option-card a[class*="btn"] {
+  width: 100%;
+  justify-content: center;
+  min-height: 52px;
+}
+
+html[data-theme="dark"] .payment-option-card strong {
+  color: var(--tan);
+}
+
+@media (max-width: 680px) {
+  .hero-payment-options {
+    grid-template-columns: 1fr;
+  }
+}
