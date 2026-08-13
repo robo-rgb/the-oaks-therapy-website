@@ -276,7 +276,19 @@ html[data-theme="dark"] .button-secondary { color: var(--cream); border-color: r
   object-fit: cover;
   object-position: center top;
 }
-
+.hero-headshot-home {
+  position: absolute;
+  inset: 1.4rem;
+  z-index: 0;
+  width: calc(100% - 2.8rem);
+  max-width: none;
+  height: calc(100% - 2.8rem);
+  max-height: none;
+  margin: 0;
+  object-fit: cover;
+  object-position: center center;
+  transform: scaleX(-1);
+}
 .hero-art::before {
   content: "";
   position: absolute;
@@ -937,6 +949,52 @@ html[data-theme="dark"] .focus-list span {
   color: var(--tan);
 }
 
+.footer-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-top: .9rem;
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .48rem;
+  min-height: 2.25rem;
+  padding: .5rem .72rem;
+  color: rgba(249, 232, 192, .72);
+  border: 1px solid rgba(249, 232, 192, .16);
+  font-size: .6rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.footer-social-link:hover,
+.footer-social-link:focus-visible {
+  color: var(--tan);
+  border-color: rgba(216, 183, 127, .58);
+  background: rgba(249, 232, 192, .05);
+  transform: translateY(-2px);
+}
+
+.social-icon-img {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 1rem;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: .78;
+  transition: opacity var(--transition);
+}
+
+.footer-social-link:hover .social-icon-img,
+.footer-social-link:focus-visible .social-icon-img {
+  opacity: 1;
+}
+
 @media (max-width: 640px) {
   .affirmation-band {
     padding: 4.8rem 1.25rem;
@@ -1443,6 +1501,13 @@ html[data-theme="dark"] .detail-button-secondary:hover {
     object-position: center top;
   }
 
+  .hero-headshot-home {
+    inset: .65rem;
+    width: calc(100% - 1.3rem);
+    height: calc(100% - 1.3rem);
+    object-position: center center;
+  }
+
   .hero-art::after {
     inset: .65rem;
   }
@@ -1913,6 +1978,24 @@ html[data-theme="dark"] .detail-button-secondary:hover {
 
   .footer-profile-link {
     margin-top: .48rem;
+  }
+
+  .footer-social-links {
+    gap: .4rem;
+    margin-top: .7rem;
+  }
+
+  .footer-social-link {
+    min-height: 2rem;
+    padding: .42rem .55rem;
+    font-size: .52rem;
+    letter-spacing: .075em;
+  }
+
+  .social-icon-img {
+    width: .9rem;
+    height: .9rem;
+    flex-basis: .9rem;
   }
 
   .footer-bottom {
@@ -2775,7 +2858,7 @@ html[data-theme="dark"] .hero-origin .inline-link {
   color: var(--forest);
 }
 
-.insurance-note .grow-therapy-button {
+.insurance-note .headway-button {
   width: 100%;
   justify-content: center;
 }
@@ -2788,33 +2871,33 @@ html[data-theme="dark"] .insurance-note strong {
   color: var(--tan);
 }
 
-/* Grow Therapy insurance CTA: intentionally primary-weight while credentialing is pending. */
-.grow-therapy-button {
+/* Headway insurance CTA: intentionally primary-weight to distinguish the insurance booking path. */
+.headway-button {
   background: var(--forest) !important;
   color: var(--cream) !important;
   border-color: var(--forest) !important;
   box-shadow: 0 18px 36px rgba(41, 69, 47, .16);
 }
 
-.grow-therapy-button:hover,
-.grow-therapy-button:focus-visible {
-  background: var(--deep-forest) !important;
-  border-color: var(--deep-forest) !important;
+.headway-button:hover,
+.headway-button:focus-visible {
+  background: var(--forest-deep) !important;
+  border-color: var(--forest-deep) !important;
   color: var(--cream) !important;
 }
 
-html[data-theme="dark"] .grow-therapy-button {
+html[data-theme="dark"] .headway-button {
   background: var(--tan) !important;
-  color: var(--deep-forest) !important;
+  color: var(--forest-deep) !important;
   border-color: var(--tan) !important;
   box-shadow: 0 18px 36px rgba(0, 0, 0, .22);
 }
 
-html[data-theme="dark"] .grow-therapy-button:hover,
-html[data-theme="dark"] .grow-therapy-button:focus-visible {
+html[data-theme="dark"] .headway-button:hover,
+html[data-theme="dark"] .headway-button:focus-visible {
   background: var(--gold) !important;
   border-color: var(--gold) !important;
-  color: var(--deep-forest) !important;
+  color: var(--forest-deep) !important;
 }
 
 .hero-payment-options {
@@ -2840,7 +2923,7 @@ html[data-theme="dark"] .grow-therapy-button:focus-visible {
 .payment-option-card strong {
   display: block;
   color: var(--forest);
-  font-family: var(--font-body);
+  font-family: var(--sans);
   font-size: .78rem;
   letter-spacing: .14em;
   line-height: 1.35;
